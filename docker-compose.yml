@@ -1,0 +1,11 @@
+services:
+  ai-software-team:
+    build: .
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env  # GOOGLE_API_KEY and other settings loaded from here, never hard-coded
+    volumes:
+      - ./outputs:/app/outputs   # generated projects persist on the host
+      - ./memory/store:/app/memory/store  # run-history memory persists on the host
+    restart: unless-stopped
